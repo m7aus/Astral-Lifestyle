@@ -154,6 +154,23 @@ nav a:hover {
     box-shadow: 0 0 25px rgba(169,147,255,0.25);
 }
 
+/* DISCORD BUTTON */
+
+.discord-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+}
+
+.discord-icon {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
 /* SECTIONS */
 
 section {
@@ -520,15 +537,16 @@ footer p {
 
     <a
         href="https://discord.com/users/1441739237513891950"
-        class="btn"
+        class="btn discord-btn"
         target="_blank"
         rel="noopener noreferrer">
+
+        <svg class="discord-icon" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.88 97.68 97.68 0 0 0-29.08 0A72.37 72.37 0 0 0 45.67 0a105.89 105.89 0 0 0-26.25 8.09C2.8 32.65-1.7 56.6.55 80.21a105.73 105.73 0 0 0 32.16 16.15 77.7 77.7 0 0 0 6.89-11.12 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2.04a75.76 75.76 0 0 0 64.32 0c.87.7 1.76 1.38 2.66 2.04a68.2 68.2 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.11 105.25 105.25 0 0 0 32.17-16.15c2.65-27.38-4.53-51.11-18.88-72.14ZM42.45 65.69c-6.27 0-11.43-5.75-11.43-12.81s5.04-12.82 11.43-12.82 11.54 5.76 11.43 12.82c0 7.06-5.04 12.81-11.43 12.81Zm42.24 0c-6.27 0-11.43-5.75-11.43-12.81s5.04-12.82 11.43-12.82 11.54 5.76 11.43 12.82c0 7.06-5.04 12.81-11.43 12.81Z"/>
+        </svg>
+
         Connect on Discord
     </a>
-
-    <br>
-
-    <a href="#home" class="btn">Back to Top</a>
 </section>
 
 </main>
