@@ -18,35 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // when navigating backward or forward
     window.history.scrollRestoration = "auto";
 
-    // Detect the type of page navigation
-    const navigationEntry = performance.getEntriesByType("navigation")[0];
-    const isReload = navigationEntry?.type === "reload";
-
-    // Reset scroll position only after a page refresh
-    window.addEventListener("pageshow", () => {
-
-        if (isWebsitePage && isReload) {
-
-            // Remove any previous section hash after refreshing
-            window.history.replaceState(
-                window.history.state,
-                "",
-                window.location.pathname + window.location.search
-            );
-
-            window.scrollTo(0, 0);
-
-            requestAnimationFrame(() => {
-                window.scrollTo(0, 0);
-
-                requestAnimationFrame(() => {
-                    window.scrollTo(0, 0);
-                });
-            });
-        }
-
-    });
-
     // Handle internal navigation links
     const internalLinks = document.querySelectorAll('a[href^="#"]');
 
@@ -85,5 +56,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
+
+});
+
+// Handle page loading and refreshing
+window.addEventListener("pageshow", (event) => {
+
+    const currentPath = window.location.pathname;
+
+    const websitePages = [
+        "/",
+        "/index.html",
+        "/adventure/",
+        "/inspiration/",
+        "/freedom/"
+    ];
+
+    const isWebsitePage = websitePages.includes(currentPath);
+
+    // Do not reset the page when returning through browser history
+    if (isWebsitePage && !event.persisted) {
+
+        window.history.replaceState(
+            window.history.state,
+            "",
+            window.location.pathname + window.location.search
+        );
+
+        window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => {
+            window.scrollTo(0, 0);
+        });
+
+    }
 
 });
