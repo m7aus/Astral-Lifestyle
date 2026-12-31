@@ -5,19 +5,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentPath = window.location.pathname;
 
     const websitePages = [
-    "/",
-    "/index.html",
-    "/adventure/",
-    "/inspiration/",
-    "/freedom/"
-];
+        "/",
+        "/index.html",
+        "/adventure/",
+        "/inspiration/",
+        "/freedom/"
+    ];
 
     const isWebsitePage = websitePages.includes(currentPath);
 
-    // Always start at the top when a page is refreshed
-    if (isWebsitePage) {
+    // Allow the browser to restore scroll positions
+    // when navigating backward or forward
+    window.history.scrollRestoration = "auto";
 
-        window.history.scrollRestoration = "manual";
+    // Detect whether the current page was refreshed
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    const isReload = navigationEntry?.type === "reload";
+
+    // Always start at the top when a page is refreshed
+    if (isWebsitePage && isReload) {
 
         window.history.replaceState(
             window.history.state,
