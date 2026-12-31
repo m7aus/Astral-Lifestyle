@@ -40,6 +40,33 @@
             line-height: 2;
         }
 
+        .breadcrumb {
+            padding: 17px 8%;
+            background: #0b0f20;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .breadcrumb a {
+            color: var(--lavender);
+            transition: 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        .breadcrumb .separator {
+            margin: 0 10px;
+            color: #656b85;
+        }
+
+        .breadcrumb .current {
+            color: #f4f1ff;
+        }
+
         .adventure-intro {
             max-width: 850px;
             margin: auto;
@@ -130,6 +157,10 @@
                 margin: 0 5%;
                 padding: 45px 22px;
             }
+
+            .breadcrumb {
+                padding: 15px 7%;
+            }
         }
     </style>
 </head>
@@ -137,7 +168,9 @@
 <body>
 
 <header>
-    <div class="logo">ASTRAL LIFESTYLE</div>
+    <a href="index.html#home" class="logo">
+        ASTRAL LIFESTYLE
+    </a>
 
     <nav>
         <a href="index.html#home">Home</a>
@@ -146,6 +179,14 @@
         <a href="index.html#contact">Contact</a>
     </nav>
 </header>
+
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="separator">/</span>
+    <a href="index.html#explore">Explore</a>
+    <span class="separator">/</span>
+    <span class="current">Adventure</span>
+</div>
 
 <main>
 
