@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b1a">
+
+    <title>Inspiration | Astral Lifestyle</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        /* INSPIRATION PAGE */
+
+        .inspiration-hero {
+            min-height: 640px;
+            padding: 110px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(8,11,26,.35),
+                    rgba(8,11,26,.95)
+                ),
+                url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1600")
+                center/cover no-repeat;
+        }
+
+        .inspiration-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 100px);
+            font-weight: 500;
+            letter-spacing: 5px;
+            color: #f4f1ff;
+        }
+
+        .inspiration-hero p {
+            max-width: 700px;
+            margin: 20px auto 30px;
+            color: #d1cde2;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .inspiration-breadcrumb {
+            padding: 17px 8%;
+            background: #0b0f20;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .inspiration-breadcrumb a {
+            color: var(--lavender);
+            transition: .3s;
+        }
+
+        .inspiration-breadcrumb a:hover {
+            color: white;
+        }
+
+        .inspiration-breadcrumb .separator {
+            margin: 0 10px;
+            color: #656b85;
+        }
+
+        .inspiration-breadcrumb .current {
+            color: #f4f1ff;
+        }
+
+        .inspiration-intro {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .inspiration-intro p,
+        .inspiration-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .inspiration-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .inspiration-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #151b32, #0d1224);
+            transition: transform .35s ease, border-color .35s ease;
+        }
+
+        .inspiration-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(185,169,255,.45);
+        }
+
+        .inspiration-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .inspiration-content {
+            padding: 28px;
+        }
+
+        .inspiration-content span {
+            color: var(--purple);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .inspiration-content h3 {
+            margin: 8px 0 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 500;
+            color: var(--lavender);
+        }
+
+        .inspiration-panel {
+            margin: 0 8%;
+            padding: 60px 35px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(105,83,180,.22),
+                    #0c1025
+                );
+        }
+
+        .inspiration-panel h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .inspiration-panel p {
+            max-width: 750px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .thinker-section {
+            padding-top: 90px;
+            padding-bottom: 90px;
+        }
+
+        .thinker-quote {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            padding: 45px 30px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .thinker-quote blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(25px, 4vw, 38px);
+            line-height: 1.5;
+            color: var(--lavender);
+            font-style: italic;
+        }
+
+        .thinker-quote p {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 800px) {
+            .inspiration-hero {
+                min-height: 520px;
+            }
+
+            .inspiration-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inspiration-panel {
+                margin: 0 5%;
+                padding: 45px 22px;
+            }
+
+            .inspiration-breadcrumb {
+                padding: 15px 7%;
+            }
+
+            .thinker-quote {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        ASTRAL LIFESTYLE
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#explore">Explore</a>
+    </nav>
+</header>
+
+<div class="inspiration-breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="separator">/</span>
+    <a href="index.html#explore">Explore</a>
+    <span class="separator">/</span>
+    <span class="current">Inspiration</span>
+</div>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="inspiration-hero">
+        <div>
+            <div class="eyebrow">Ideas Beyond Boundaries</div>
+
+            <h1>INSPIRATION</h1>
+
+            <p>
+                Every great discovery begins with a question.
+                Every new perspective begins with curiosity.
+                Explore the ideas, people, and discoveries
+                that continue to shape the human experience.
+            </p>
+
+            <a href="#discover" class="btn">
+                Discover More
+            </a>
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section>
+        <div class="inspiration-intro">
+
+            <div class="section-heading">
+                <span>The Power of Ideas</span>
+                <h2>Think Beyond the Ordinary</h2>
+            </div>
+
+            <p>
+                Human progress has always been driven by curiosity,
+                imagination, and the desire to understand the unknown.
+                From ancient philosophical questions to modern scientific
+                breakthroughs, our ideas influence how we see ourselves,
+                understand the universe, and imagine the future.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- DISCOVERY CARDS -->
+
+    <section id="discover">
+
+        <div class="section-heading">
+            <span>Explore the Human Mind</span>
+            <h2>Worlds Within Worlds</h2>
+
+            <p>
+                Explore different fields of knowledge that challenge
+                assumptions, expand understanding, and inspire new ways
+                of thinking.
+            </p>
+        </div>
+
+        <div class="inspiration-grid">
+
+            <!-- PHILOSOPHY -->
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                    alt="A large library filled with books">
+
+                <div class="inspiration-content">
+
+                    <span>01 / Philosophy</span>
+
+                    <h3>The Art of Questioning</h3>
+
+                    <p>
+                        Philosophy explores fundamental questions about
+                        existence, knowledge, morality, reason, and the
+                        nature of reality. Thinkers such as Socrates,
+                        Plato, and Aristotle helped establish traditions
+                        that continue to influence modern thought.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- PSYCHOLOGY -->
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900"
+                    alt="A peaceful landscape representing reflection">
+
+                <div class="inspiration-content">
+
+                    <span>02 / Psychology</span>
+
+                    <h3>Understanding the Human Mind</h3>
+
+                    <p>
+                        Psychology is the scientific study of behavior
+                        and mental processes. It investigates memory,
+                        perception, emotion, learning, motivation, and
+                        the complex ways people interact with the world.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- SCIENCE -->
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"
+                    alt="Scientific laboratory equipment">
+
+                <div class="inspiration-content">
+
+                    <span>03 / Science</span>
+
+                    <h3>The Pursuit of Discovery</h3>
+
+                    <p>
+                        Science builds knowledge through observation,
+                        experimentation, and evidence. Discoveries in
+                        physics, biology, chemistry, and astronomy have
+                        transformed medicine, technology, and our
+                        understanding of the universe.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- CREATIVITY -->
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900"
+                    alt="An artist's colorful creative workspace">
+
+                <div class="inspiration-content">
+
+                    <span>04 / Creativity</span>
+
+                    <h3>The Power of Imagination</h3>
+
+                    <p>
+                        Creativity allows people to develop original
+                        ideas, express experiences, and approach problems
+                        in new ways. Art, music, design, and innovation
+                        demonstrate how imagination can shape culture
+                        and influence the future.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FACT PANEL -->
+
+    <div class="inspiration-panel">
+
+        <div class="eyebrow">A Scientific Perspective</div>
+
+        <h2>The Universe Within You</h2>
+
+        <p>
+            The human brain contains approximately 86 billion neurons.
+            These cells communicate through complex networks that
+            support perception, memory, movement, language, and thought.
+            Despite remarkable scientific progress, many aspects of
+            the brain and consciousness remain active areas of research.
+        </p>
+
+    </div>
+
+
+    <!-- GREAT THINKERS -->
+
+    <section class="thinker-section">
+
+        <div class="section-heading">
+
+            <span>Ideas That Endure</span>
+
+            <h2>Great Thinkers. Lasting Influence.</h2>
+
+            <p>
+                Throughout history, individuals have challenged
+                established ideas and changed the way humanity
+                understands the world.
+            </p>
+
+        </div>
+
+        <div class="inspiration-grid">
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=900"
+                    alt="Classical sculpture">
+
+                <div class="inspiration-content">
+
+                    <span>Ancient Philosophy</span>
+
+                    <h3>Socrates</h3>
+
+                    <p>
+                        The ancient Greek philosopher is remembered
+                        for his method of questioning, which encouraged
+                        people to examine their beliefs through
+                        dialogue and critical reasoning.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="inspiration-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900"
+                    alt="Portrait representing a modern thinker">
+
+                <div class="inspiration-content">
+
+                    <span>Scientific Revolution</span>
+
+                    <h3>Albert Einstein</h3>
+
+                    <p>
+                        His theories of special and general relativity
+                        transformed modern physics and fundamentally
+                        changed humanity's understanding of space,
+                        time, gravity, and the universe.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING QUOTE -->
+
+    <section>
+
+        <div class="thinker-quote">
+
+            <blockquote>
+                "The important thing is not to stop questioning.
+                Curiosity has its own reason for existing."
+            </blockquote>
+
+            <p>Albert Einstein</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <span>Never Stop Exploring</span>
+
+            <h2>Let Curiosity Lead the Way</h2>
+
+            <p>
+                Knowledge expands our perspective.
+                Questions open new possibilities.
+                And every new idea is an opportunity
+                to see the world differently.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">
+        ASTRAL LIFESTYLE
+    </div>
+
+    <p>
+        © 2026 ASTRAL LIFESTYLE. ALL RIGHTS RESERVED.
+    </p>
+
+</footer>
+
+</body>
+</html>
