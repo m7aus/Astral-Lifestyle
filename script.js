@@ -1,12 +1,22 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Force the homepage to start at the top on refresh
-    const isHomePage =
-        window.location.pathname === "/" ||
-        window.location.pathname.endsWith("/index.html");
+    // Identify all website pages
+    const currentPath = window.location.pathname;
 
-    if (isHomePage) {
+    const websitePages = [
+        "/",
+        "/index.html",
+        "/adventure.html",
+        "/inspiration.html",
+        "/freedom.html"
+    ];
+
+    const isWebsitePage = websitePages.includes(currentPath);
+
+    // Always start at the top when a page is refreshed
+    if (isWebsitePage) {
+
         window.history.scrollRestoration = "manual";
 
         window.history.replaceState(
