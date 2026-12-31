@@ -405,9 +405,9 @@ footer p {
         padding: 20px 15px;
     }
 
-    .logo {
-        font-size: 18px;
-    }
+    .logo img {
+    width: 130px;
+}
 
     nav {
         gap: 19px;
