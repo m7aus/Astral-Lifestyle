@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b1a">
+
+    <title>Freedom | Astral Lifestyle</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        /* FREEDOM PAGE */
+
+        .freedom-hero {
+            min-height: 640px;
+            padding: 110px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(8,11,26,.25),
+                    rgba(8,11,26,.95)
+                ),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600")
+                center/cover no-repeat;
+        }
+
+        .freedom-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 100px);
+            font-weight: 500;
+            letter-spacing: 6px;
+            color: #f4f1ff;
+        }
+
+        .freedom-hero p {
+            max-width: 700px;
+            margin: 20px auto 30px;
+            color: #d1cde2;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .freedom-breadcrumb {
+            padding: 17px 8%;
+            background: #0b0f20;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .freedom-breadcrumb a {
+            color: var(--lavender);
+            transition: .3s;
+        }
+
+        .freedom-breadcrumb a:hover {
+            color: white;
+        }
+
+        .freedom-breadcrumb .separator {
+            margin: 0 10px;
+            color: #656b85;
+        }
+
+        .freedom-breadcrumb .current {
+            color: #f4f1ff;
+        }
+
+        .freedom-intro {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .freedom-intro p,
+        .freedom-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .freedom-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .freedom-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #151b32, #0d1224);
+            transition: transform .35s ease, border-color .35s ease;
+        }
+
+        .freedom-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(185,169,255,.45);
+        }
+
+        .freedom-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .freedom-content {
+            padding: 28px;
+        }
+
+        .freedom-content span {
+            color: var(--purple);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .freedom-content h3 {
+            margin: 8px 0 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 500;
+            color: var(--lavender);
+        }
+
+        .freedom-panel {
+            margin: 0 8%;
+            padding: 60px 35px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(105,83,180,.22),
+                    #0c1025
+                );
+        }
+
+        .freedom-panel h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .freedom-panel p {
+            max-width: 750px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .freedom-quote {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px 30px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .freedom-quote blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(25px, 4vw, 38px);
+            line-height: 1.5;
+            color: var(--lavender);
+            font-style: italic;
+        }
+
+        .freedom-quote p {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 800px) {
+            .freedom-hero {
+                min-height: 520px;
+            }
+
+            .freedom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .freedom-panel {
+                margin: 0 5%;
+                padding: 45px 22px;
+            }
+
+            .freedom-breadcrumb {
+                padding: 15px 7%;
+            }
+
+            .freedom-quote {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        ASTRAL LIFESTYLE
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#explore">Explore</a>
+    </nav>
+</header>
+
+<div class="freedom-breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="separator">/</span>
+    <a href="index.html#explore">Explore</a>
+    <span class="separator">/</span>
+    <span class="current">Freedom</span>
+</div>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="freedom-hero">
+        <div>
+
+            <div class="eyebrow">Beyond Every Boundary</div>
+
+            <h1>FREEDOM</h1>
+
+            <p>
+                Freedom is more than the absence of limitations.
+                It is the ability to think independently, make
+                meaningful choices, explore new possibilities,
+                and determine the direction of your own life.
+            </p>
+
+            <a href="#discover" class="btn">
+                Explore Freedom
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section>
+
+        <div class="freedom-intro">
+
+            <div class="section-heading">
+                <span>The Human Experience</span>
+                <h2>What Does It Mean to Be Free?</h2>
+            </div>
+
+            <p>
+                Throughout history, freedom has been one of humanity's
+                most important and debated ideas. It has influenced
+                civilizations, shaped political systems, inspired
+                philosophical movements, and changed the course of
+                human history. But freedom also begins at an individual
+                level: in the ability to question, learn, choose,
+                and take responsibility.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCOVERY CARDS -->
+
+    <section id="discover">
+
+        <div class="section-heading">
+
+            <span>Explore the Meaning of Freedom</span>
+
+            <h2>Beyond the Boundaries</h2>
+
+            <p>
+                Freedom takes many forms. Discover the ideas,
+                historical developments, and human capabilities
+                that shape our understanding of it.
+            </p>
+
+        </div>
+
+
+        <div class="freedom-grid">
+
+            <!-- FREEDOM OF THOUGHT -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900"
+                    alt="Books and a study environment">
+
+                <div class="freedom-content">
+
+                    <span>01 / Freedom of Thought</span>
+
+                    <h3>The Courage to Think Independently</h3>
+
+                    <p>
+                        Intellectual freedom allows people to examine
+                        ideas, question assumptions, seek evidence,
+                        and develop their own conclusions. Critical
+                        thinking helps distinguish reliable information
+                        from unsupported claims and encourages
+                        independent judgment.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- HUMAN INDEPENDENCE -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+                    alt="A person standing in an open natural landscape">
+
+                <div class="freedom-content">
+
+                    <span>02 / Human Independence</span>
+
+                    <h3>The Power of Personal Choice</h3>
+
+                    <p>
+                        Personal autonomy concerns the ability to
+                        make decisions about one's own life.
+                        It involves individual values, informed choices,
+                        responsibility, and respect for the rights
+                        and freedoms of others.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- HISTORY AND CIVILIZATIONS -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=900"
+                    alt="Historic architecture and civilization">
+
+                <div class="freedom-content">
+
+                    <span>03 / History and Civilizations</span>
+
+                    <h3>How Ideas Shape Human History</h3>
+
+                    <p>
+                        The history of civilizations is also a history
+                        of changing ideas about authority, rights,
+                        justice, and individual liberty. Different
+                        societies developed different systems,
+                        traditions, and institutions that continue
+                        to influence the modern world.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- HUMAN POTENTIAL -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+                    alt="People collaborating and developing ideas">
+
+                <div class="freedom-content">
+
+                    <span>04 / Human Potential</span>
+
+                    <h3>Becoming More Than You Were</h3>
+
+                    <p>
+                        Human potential develops through learning,
+                        experience, creativity, and perseverance.
+                        Education and continuous personal development
+                        expand the abilities people can use to
+                        understand challenges and create new
+                        opportunities.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- DIFFERENT PERSPECTIVES -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900"
+                    alt="A vast mountain landscape under the stars">
+
+                <div class="freedom-content">
+
+                    <span>05 / Different Perspectives</span>
+
+                    <h3>See Beyond Your Own World</h3>
+
+                    <p>
+                        Every person experiences the world through
+                        a different combination of culture, knowledge,
+                        and personal experience. Understanding
+                        different perspectives encourages empathy,
+                        open-mindedness, and more informed discussions.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- RESPONSIBILITY -->
+
+            <article class="freedom-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+                    alt="A forest path surrounded by trees">
+
+                <div class="freedom-content">
+
+                    <span>06 / Responsibility</span>
+
+                    <h3>Freedom and Its Responsibility</h3>
+
+                    <p>
+                        Freedom and responsibility are closely connected.
+                        The ability to make choices also means considering
+                        their consequences. Respecting the rights of
+                        others is essential to building societies
+                        where individual freedom can be protected.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FACT PANEL -->
+
+    <div class="freedom-panel">
+
+        <div class="eyebrow">A Historical Perspective</div>
+
+        <h2>Ideas Can Change the World</h2>
+
+        <p>
+            The Universal Declaration of Human Rights was adopted
+            by the United Nations General Assembly in 1948.
+            It established a common international statement of
+            fundamental human rights, including freedom of thought,
+            conscience, expression, and participation in society.
+        </p>
+
+    </div>
+
+
+    <!-- PHILOSOPHICAL REFLECTION -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <span>A Question Worth Considering</span>
+
+            <h2>Freedom Begins With Understanding</h2>
+
+            <p>
+                Is freedom simply the ability to do what we want,
+                or does it also require the knowledge and judgment
+                to decide what is worth doing?
+            </p>
+
+        </div>
+
+        <div class="freedom-quote">
+
+            <blockquote>
+                "He who has overcome his fears will truly be free."
+            </blockquote>
+
+            <p>Aristotle — Attributed Saying</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <span>Beyond Every Horizon</span>
+
+            <h2>Think Freely. Live Consciously.</h2>
+
+            <p>
+                Question what you know. Explore what you do not.
+                Learn from the past, understand the present,
+                and remain open to the possibilities of the future.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">
+        ASTRAL LIFESTYLE
+    </div>
+
+    <p>
+        © 2026 ASTRAL LIFESTYLE. ALL RIGHTS RESERVED.
+    </p>
+
+</footer>
+
+</body>
+</html>
