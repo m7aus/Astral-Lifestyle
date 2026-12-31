@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080b1a">
     <title>Astral Lifestyle</title>
-
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <style>
+        /* Responsive Explore Card Images */
+        .card img {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            object-position: center;
+        }
+        @media (max-width: 768px) {
+            .card img {
+                height: 220px;
+            }
+        }
+        @media (max-width: 480px) {
+            .card img {
+                height: 210px;
+            }
+        }
+    </style>
 </head>
-
 <body>
-
 <header>
     <div class="logo">ASTRAL LIFESTYLE</div>
-
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -23,32 +38,25 @@
         <a href="#contact">Contact</a>
     </nav>
 </header>
-
 <main>
-
     <section class="hero" id="home">
         <div class="hero-content">
             <div class="eyebrow">A World of Possibilities</div>
-
             <h1>ASTRAL LIFESTYLE</h1>
-
             <p>
                 A place for curious minds, open perspectives,
                 and the desire to experience more of what
                 the world has to offer.
             </p>
-
             <a href="#explore" class="btn">Explore More</a>
         </div>
     </section>
-
     <section id="about">
         <div class="about">
             <div class="section-heading">
                 <span>Our Philosophy</span>
                 <h2>More Than a Lifestyle</h2>
             </div>
-
             <p class="about-text">
                 There's more to life than what we already know.
                 New places give us new experiences, new ideas
@@ -60,9 +68,7 @@
             </p>
         </div>
     </section>
-
     <section class="explore" id="explore">
-
         <div class="section-heading">
             <span>Three Ways to Explore</span>
             <h2>Explore What Matters</h2>
@@ -71,14 +77,12 @@
                 and countless ways to experience the world.
             </p>
         </div>
-
         <div class="cards">
-
             <a href="adventure/" class="card">
                 <img
                     src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
-                    alt="Mountain landscape">
-
+                    alt="Winding road through a snowy mountain valley"
+                    loading="lazy">
                 <div class="card-content">
                     <h3>Adventure</h3>
                     <p>
@@ -89,12 +93,11 @@
                     <span class="card-link">Explore <span aria-hidden="true">→</span></span>
                 </div>
             </a>
-
             <a href="inspiration/" class="card">
                 <img
                     src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700"
-                    alt="Starry night sky">
-
+                    alt="Person looking at artwork in a dimly lit room"
+                    loading="lazy">
                 <div class="card-content">
                     <h3>Inspiration</h3>
                     <p>
@@ -106,12 +109,11 @@
                     <span class="card-link">Explore <span aria-hidden="true">→</span></span>
                 </div>
             </a>
-
             <a href="freedom/" class="card">
                 <img
                     src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700"
-                    alt="Ocean waves">
-
+                    alt="Black and white eagle flying"
+                    loading="lazy">
                 <div class="card-content">
                     <h3>Freedom</h3>
                     <p>
@@ -122,19 +124,15 @@
                     <span class="card-link">Explore <span aria-hidden="true">→</span></span>
                 </div>
             </a>
-
         </div>
     </section>
-
     <div class="quote">
         <h2>Look Beyond the Horizon.</h2>
         <p>
             The world is wider than the perspectives we already know.
         </p>
     </div>
-
     <section class="contact" id="contact">
-
         <div class="section-heading">
             <span>Astral Lifestyle</span>
             <h2>Stay Curious.</h2>
@@ -144,33 +142,25 @@
                 another reason to look further.
             </p>
         </div>
-
         <a
             href="https://discord.com/users/1441739237513891950"
             class="btn discord-btn"
             target="_blank"
             rel="noopener noreferrer">
-
             <svg
                 class="discord-icon"
                 viewBox="0 0 127.14 96.36"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true">
-
                 <path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.88 97.68 97.68 0 0 0-29.08 0A72.37 72.37 0 0 0 45.67 0a105.89 105.89 0 0 0-26.25 8.09C2.8 32.65-1.7 56.6.55 80.21a105.73 105.73 0 0 0 32.16 16.15 77.7 77.7 0 0 0 6.89-11.12 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2.04a75.76 75.76 0 0 0 64.32 0c.87.7 1.76 1.38 2.66 2.04a68.2 68.2 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.11 105.25 105.25 0 0 0 32.17-16.15c2.65-27.38-4.53-51.11-18.88-72.14ZM42.45 65.69c-6.27 0-11.43-5.75-11.43-12.81s5.04-12.82 11.43-12.82 11.54 5.76 11.43 12.82c0 7.06-5.04 12.81-11.43 12.81Zm42.24 0c-6.27 0-11.43-5.75-11.43-12.81s5.04-12.82 11.43-12.82 11.54 5.76 11.43 12.82c0 7.06-5.04 12.81-11.43 12.81Z"/>
             </svg>
-
             Connect on Discord
         </a>
-
     </section>
-
 </main>
-
 <footer>
     <div class="footer-logo">ASTRAL LIFESTYLE</div>
     <p>© 2026 ASTRAL LIFESTYLE. ALL RIGHTS RESERVED.</p>
 </footer>
-
 </body>
 </html>
