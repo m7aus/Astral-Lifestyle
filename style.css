@@ -2,13 +2,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --background: #EEF1F7;
-    --surface: #FFFFFF;
-    --purple: #8270B8;
-    --lavender: #6E5C9F;
-    --text: #252B3D;
-    --muted: #687084;
-    --border: rgba(49,58,83,0.12);
+    --background: #BECBDD;
+    --purple: #8170B3;
+    --lavender: #62538F;
+    --text: #29344A;
+    --muted: #58657A;
+    --border: rgba(54,66,91,0.16);
     --radius: 13px;
 }
 
@@ -42,7 +41,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(238,241,247,0.97);
+    background: #B2C0D3;
     border-bottom: 1px solid var(--border);
 }
 
@@ -64,12 +63,12 @@ nav a {
     font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--muted);
+    color: #526078;
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: var(--purple);
+    color: #62538F;
 }
 
 /* HERO */
@@ -85,9 +84,9 @@ nav a:hover {
     background:
         linear-gradient(
             180deg,
-            rgba(15,20,39,0.25),
-            rgba(15,20,39,0.40) 65%,
-            rgba(15,20,39,0.62)
+            rgba(20,28,48,0.25),
+            rgba(20,28,48,0.42) 50%,
+            rgba(20,28,48,0.68) 100%
         ),
         url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1400")
         center/cover no-repeat;
@@ -98,7 +97,7 @@ nav a:hover {
 }
 
 .eyebrow {
-    color: #D9CCF5;
+    color: #DED4F5;
     font-size: 11px;
     letter-spacing: 5px;
     text-transform: uppercase;
@@ -130,7 +129,7 @@ nav a:hover {
 .btn {
     display: inline-block;
     padding: 13px 30px;
-    border: 1px solid var(--purple);
+    border: 1px solid #75639F;
     border-radius: 8px;
     color: #59477F;
     font-size: 11px;
@@ -145,10 +144,10 @@ nav a:hover {
 }
 
 .btn:hover {
-    background: var(--purple);
+    background: #8170B3;
     color: #FFFFFF;
-    border-color: var(--purple);
-    box-shadow: 0 5px 20px rgba(130,112,184,0.18);
+    border-color: #8170B3;
+    box-shadow: 0 5px 20px rgba(70,58,112,0.18);
 }
 
 /* DISCORD BUTTON */
@@ -180,7 +179,7 @@ section {
 }
 
 .section-heading span {
-    color: var(--purple);
+    color: #76639F;
     font-size: 10px;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -211,7 +210,7 @@ section {
 }
 
 .about-text {
-    color: #596174;
+    color: #4F5D73;
     font-size: 15px;
     line-height: 2.1;
     font-weight: 300;
@@ -220,12 +219,7 @@ section {
 /* EXPLORE CARDS */
 
 .explore {
-    background:
-        linear-gradient(
-            180deg,
-            #E8ECF5,
-            #F1F2F8
-        );
+    background: #B2C0D3;
 }
 
 .cards {
@@ -238,18 +232,18 @@ section {
     display: block;
     color: inherit;
     text-decoration: none;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
+    background: #D6DFEB;
+    border: 1px solid rgba(54,66,91,0.17);
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 5px 22px rgba(38,47,72,0.06);
+    box-shadow: 0 6px 20px rgba(45,57,80,0.09);
     transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .card:hover {
     transform: translateY(-7px);
-    border-color: rgba(130,112,184,0.4);
-    box-shadow: 0 12px 28px rgba(38,47,72,0.11);
+    border-color: rgba(117,99,159,0.5);
+    box-shadow: 0 12px 28px rgba(45,57,80,0.15);
 }
 
 .card img {
@@ -272,12 +266,12 @@ section {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 27px;
     font-weight: 500;
-    color: #65538E;
+    color: #62538F;
     margin-bottom: 9px;
 }
 
 .card-content p {
-    color: #687084;
+    color: #58657A;
     font-size: 13px;
     line-height: 1.9;
     font-weight: 300;
@@ -289,14 +283,9 @@ section {
     margin: 0 8%;
     padding: 115px 25px;
     text-align: center;
-    border: 1px solid rgba(130,112,184,0.16);
+    border: 1px solid rgba(98,83,143,0.2);
     border-radius: var(--radius);
-    background:
-        radial-gradient(
-            ellipse at center,
-            #E8DFF7,
-            #DCE3F2 80%
-        );
+    background: linear-gradient(135deg, #D2CBE5, #BFCDE0);
 }
 
 .quote h2 {
@@ -308,7 +297,7 @@ section {
 }
 
 .quote p {
-    color: #626078;
+    color: #596078;
     font-size: 13px;
     letter-spacing: 1px;
 }
@@ -317,7 +306,7 @@ section {
 
 .contact {
     text-align: center;
-    background: #EEF1F7;
+    background: #BECBDD;
 }
 
 .contact .section-heading {
@@ -332,7 +321,7 @@ section {
 
 footer {
     padding: 30px 20px;
-    background: #E1E5EF;
+    background: #AAB9CE;
     border-top: 1px solid var(--border);
     text-align: center;
 }
@@ -346,7 +335,7 @@ footer {
 }
 
 footer p {
-    color: #73798A;
+    color: #59657A;
     font-size: 11px;
     letter-spacing: 1px;
 }
