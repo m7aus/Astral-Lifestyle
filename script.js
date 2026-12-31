@@ -5,12 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentPath = window.location.pathname;
 
     const websitePages = [
-        "/",
-        "/index.html",
-        "/adventure.html",
-        "/inspiration.html",
-        "/freedom.html"
-    ];
+    "/",
+    "/index.html",
+    "/adventure/",
+    "/inspiration/",
+    "/freedom/"
+];
 
     const isWebsitePage = websitePages.includes(currentPath);
 
