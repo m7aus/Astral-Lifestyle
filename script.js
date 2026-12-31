@@ -1,12 +1,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Always open the homepage at the top when it loads or refreshes
+    // Force the homepage to start at the top on refresh
     const isHomePage =
         window.location.pathname === "/" ||
         window.location.pathname.endsWith("/index.html");
 
     if (isHomePage) {
+        window.history.scrollRestoration = "manual";
+
         window.history.replaceState(
             window.history.state,
             "",
@@ -14,9 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => {
+            window.scrollTo(0, 0);
+        });
     }
 
-    // Handle navigation links without creating browser history entries
+    // Handle internal navigation links
     const internalLinks = document.querySelectorAll('a[href^="#"]');
 
     internalLinks.forEach(link => {
@@ -35,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            // Replace the current URL instead of adding a history entry
             const newURL =
                 window.location.pathname +
                 window.location.search +
@@ -47,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 newURL
             );
 
-            // Smoothly scroll to the selected section
             target.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
