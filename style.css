@@ -280,6 +280,39 @@ section {
     font-weight: 300;
 }
 
+/* CARD EXPLORE INDICATOR */
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 14px;
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.card-link span {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.card:hover .card-link {
+    gap: 9px;
+    color: #ffffff;
+}
+
+.card:active {
+    transform: scale(0.985);
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--lavender);
+    outline-offset: 5px;
+}
+
 /* QUOTE */
 
 .quote {
