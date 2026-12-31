@@ -18,25 +18,34 @@ document.addEventListener("DOMContentLoaded", () => {
     // when navigating backward or forward
     window.history.scrollRestoration = "auto";
 
-    // Detect whether the current page was refreshed
+    // Detect the type of page navigation
     const navigationEntry = performance.getEntriesByType("navigation")[0];
     const isReload = navigationEntry?.type === "reload";
 
-    // Always start at the top when a page is refreshed
-    if (isWebsitePage && isReload) {
+    // Reset scroll position only after a page refresh
+    window.addEventListener("pageshow", () => {
 
-        window.history.replaceState(
-            window.history.state,
-            "",
-            window.location.pathname + window.location.search
-        );
+        if (isWebsitePage && isReload) {
 
-        window.scrollTo(0, 0);
+            // Remove any previous section hash after refreshing
+            window.history.replaceState(
+                window.history.state,
+                "",
+                window.location.pathname + window.location.search
+            );
 
-        requestAnimationFrame(() => {
             window.scrollTo(0, 0);
-        });
-    }
+
+            requestAnimationFrame(() => {
+                window.scrollTo(0, 0);
+
+                requestAnimationFrame(() => {
+                    window.scrollTo(0, 0);
+                });
+            });
+        }
+
+    });
 
     // Handle internal navigation links
     const internalLinks = document.querySelectorAll('a[href^="#"]');
