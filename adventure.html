@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b1a">
+
+    <title>Adventure | Astral Lifestyle</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        .adventure-hero {
+            min-height: 620px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(180deg, rgba(8,11,26,.3), rgba(8,11,26,.95)),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600")
+                center/cover no-repeat;
+        }
+
+        .adventure-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 100px);
+            font-weight: 500;
+            letter-spacing: 5px;
+        }
+
+        .adventure-hero p {
+            max-width: 680px;
+            margin: 20px auto 30px;
+            color: #d1cde2;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .adventure-intro {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .adventure-intro p,
+        .story-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .story-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #151b32, #0d1224);
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-content {
+            padding: 28px;
+        }
+
+        .story-content span {
+            color: var(--purple);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .story-content h3 {
+            margin: 8px 0 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 500;
+            color: var(--lavender);
+        }
+
+        .fact-panel {
+            margin: 0 8%;
+            padding: 55px 35px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: radial-gradient(ellipse at center, rgba(105,83,180,.2), #0c1025);
+        }
+
+        .fact-panel h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .fact-panel p {
+            max-width: 750px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .page-return {
+            text-align: center;
+            padding-top: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .adventure-hero {
+                min-height: 520px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fact-panel {
+                margin: 0 5%;
+                padding: 45px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ASTRAL LIFESTYLE</div>
+
+    <nav>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#explore">Explore</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="adventure-hero">
+        <div>
+            <div class="eyebrow">The World Is Waiting</div>
+            <h1>ADVENTURE</h1>
+            <p>
+                Beyond familiar horizons lies a world of extraordinary
+                landscapes, hidden wonders, and discoveries waiting
+                to be made. Explore the remarkable planet we call home.
+            </p>
+            <a href="#discover" class="btn">Begin Exploring</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="adventure-intro">
+            <div class="section-heading">
+                <span>A World Without Limits</span>
+                <h2>Earth Is Extraordinary</h2>
+            </div>
+
+            <p>
+                Our planet is a constantly changing world shaped by
+                powerful natural forces. Mountains rise, rivers carve
+                through rock, oceans influence global climate, and
+                ecosystems sustain an extraordinary variety of life.
+                Adventure begins with understanding the world around us.
+            </p>
+        </div>
+    </section>
+
+    <section id="discover">
+        <div class="section-heading">
+            <span>Explore Our Planet</span>
+            <h2>Beyond the Familiar</h2>
+            <p>
+                Every landscape tells a story. Discover some of the
+                natural systems and environments that make Earth unique.
+            </p>
+        </div>
+
+        <div class="story-grid">
+
+            <article class="story-card">
+                <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                    alt="Snow-covered mountain peaks">
+
+                <div class="story-content">
+                    <span>01 / The Mountains</span>
+                    <h3>Where the Earth Reaches the Sky</h3>
+                    <p>
+                        Mountains are shaped by enormous geological
+                        forces, including the movement of tectonic plates,
+                        volcanic activity, and erosion. Their environments
+                        create habitats for species adapted to thin air,
+                        cold temperatures, and changing conditions.
+                    </p>
+                </div>
+            </article>
+
+            <article class="story-card">
+                <img
+                    src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900"
+                    alt="Ocean waves">
+
+                <div class="story-content">
+                    <span>02 / The Oceans</span>
+                    <h3>The Blue Heart of Our Planet</h3>
+                    <p>
+                        Oceans cover approximately 71% of Earth's surface.
+                        They regulate climate, transport heat around
+                        the globe, support immense biodiversity, and
+                        remain home to ecosystems that scientists are
+                        still working to understand.
+                    </p>
+                </div>
+            </article>
+
+            <article class="story-card">
+                <img
+                    src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+                    alt="Mountain lake surrounded by forests">
+
+                <div class="story-content">
+                    <span>03 / Wild Landscapes</span>
+                    <h3>The Beauty of the Untouched</h3>
+                    <p>
+                        Forests, deserts, wetlands, and grasslands
+                        each support distinctive ecosystems. Their
+                        biodiversity depends on complex relationships
+                        between climate, water, soil, plants, and animals.
+                    </p>
+                </div>
+            </article>
+
+            <article class="story-card">
+                <img
+                    src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900"
+                    alt="Earth viewed from space">
+
+                <div class="story-content">
+                    <span>04 / Beyond Earth</span>
+                    <h3>Adventure Beyond Our World</h3>
+                    <p>
+                        Space exploration has transformed our understanding
+                        of Earth and the universe. Satellites help us study
+                        our changing planet, while robotic missions explore
+                        distant worlds and search for clues about their history.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <div class="fact-panel">
+        <div class="eyebrow">A Remarkable Planet</div>
+        <h2>One World. Countless Discoveries.</h2>
+        <p>
+            Earth is the only planet currently known to support life.
+            Its liquid-water oceans, protective atmosphere, magnetic field,
+            and complex ecosystems make it an extraordinary place to study.
+            Understanding it is one of humanity's greatest ongoing journeys.
+        </p>
+    </div>
+
+    <section>
+        <div class="section-heading">
+            <span>Keep Discovering</span>
+            <h2>The Journey Never Ends</h2>
+            <p>
+                The more we learn about the world, the more there is
+                to discover. Curiosity is the beginning of every adventure.
+            </p>
+        </div>
+
+        <div class="page-return">
+            <a href="index.html#explore" class="btn">
+                Return to Explore
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">ASTRAL LIFESTYLE</div>
+    <p>© 2026 ASTRAL LIFESTYLE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</body>
+</html>
