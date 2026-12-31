@@ -46,16 +46,11 @@ header {
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.logo img {
-    display: block;
-    width: 150px;
-    height: auto;
-    object-fit: contain;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--lavender);
+    white-space: nowrap;
 }
 
 nav {
