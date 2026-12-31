@@ -1,6 +1,21 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Always open the homepage at the top when it loads or refreshes
+    const isHomePage =
+        window.location.pathname === "/" ||
+        window.location.pathname.endsWith("/index.html");
+
+    if (isHomePage) {
+        window.history.replaceState(
+            window.history.state,
+            "",
+            window.location.pathname + window.location.search
+        );
+
+        window.scrollTo(0, 0);
+    }
+
     // Handle navigation links without creating browser history entries
     const internalLinks = document.querySelectorAll('a[href^="#"]');
 
