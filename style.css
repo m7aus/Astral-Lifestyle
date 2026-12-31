@@ -286,7 +286,7 @@ section {
     margin: 0 8%;
     padding: 115px 25px;
     text-align: center;
-    border: 1px solid var(--border);
+    border: none;
     border-radius: var(--radius);
     background:
         radial-gradient(
@@ -294,6 +294,17 @@ section {
             rgba(169,147,255,0.17),
             rgba(12,15,29,0.95) 75%
         );
+    box-shadow: 0 12px 35px rgba(0,0,0,0.20);
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.quote:hover {
+    transform: translateY(-9px);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.35),
+        0 8px 30px rgba(169,147,255,0.13);
 }
 
 .quote h2 {
