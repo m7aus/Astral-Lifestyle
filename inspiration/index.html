@@ -206,53 +206,6 @@
             font-weight: 300;
         }
 
-        /* GREAT THINKERS */
-
-        .thinker-section {
-            padding-top: 100px;
-            padding-bottom: 100px;
-        }
-
-        .thinker-quote {
-            max-width: 900px;
-            margin: auto;
-            padding: 60px 35px;
-            text-align: center;
-            border: none;
-            border-radius: var(--radius);
-            background:
-                radial-gradient(
-                    ellipse at center,
-                    rgba(105,83,180,.20),
-                    rgba(12,16,37,.92) 75%
-                );
-            box-shadow: 0 15px 40px rgba(0,0,0,.2);
-            transition:
-                transform .4s ease,
-                box-shadow .4s ease;
-        }
-
-        .thinker-quote:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 22px 48px rgba(0,0,0,.3);
-        }
-
-        .thinker-quote blockquote {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(25px, 4vw, 40px);
-            line-height: 1.5;
-            color: var(--lavender);
-            font-style: italic;
-        }
-
-        .thinker-quote p {
-            margin-top: 24px;
-            color: var(--muted);
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
         /* CLOSING SECTION */
 
         .inspiration-closing {
@@ -267,8 +220,7 @@
 
         /* ACCESSIBILITY */
 
-        .inspiration-card:focus-within,
-        .thinker-quote:focus-within {
+        .inspiration-card:focus-within {
             outline: 1px solid var(--purple);
             outline-offset: 4px;
         }
@@ -305,15 +257,6 @@
                 padding: 15px 7%;
             }
 
-            .thinker-section {
-                padding-top: 75px;
-                padding-bottom: 75px;
-            }
-
-            .thinker-quote {
-                padding: 45px 22px;
-            }
-
             .inspiration-closing {
                 padding-bottom: 80px;
             }
@@ -322,14 +265,12 @@
         @media (prefers-reduced-motion: reduce) {
             .inspiration-card,
             .inspiration-card img,
-            .inspiration-panel,
-            .thinker-quote {
+            .inspiration-panel {
                 transition: none;
             }
 
             .inspiration-card:hover,
-            .inspiration-panel:hover,
-            .thinker-quote:hover {
+            .inspiration-panel:hover {
                 transform: none;
             }
 
@@ -458,8 +399,8 @@
 
                 <div class="inspiration-image">
                     <img
-                        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900"
-                        alt="A peaceful landscape representing reflection"
+                        src="https://images.unsplash.com/photo-1709403906926-e34bdadb2f59?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+                        alt="A brain projection representing the study of the human mind"
                         loading="lazy">
                 </div>
 
@@ -566,109 +507,6 @@
         </p>
 
     </div>
-
-
-    <!-- GREAT THINKERS -->
-
-    <section class="thinker-section">
-
-        <div class="section-heading">
-
-            <span>Ideas That Endure</span>
-
-            <h2>Great Thinkers. Lasting Influence.</h2>
-
-            <p>
-                Throughout history, individuals have challenged
-                established beliefs, introduced new ways of thinking,
-                and influenced how humanity understands the world.
-                Their ideas continue to shape discussions in philosophy,
-                science, and beyond.
-            </p>
-
-        </div>
-
-        <div class="inspiration-grid">
-
-            <!-- SOCRATES -->
-
-            <article class="inspiration-card">
-
-                <div class="inspiration-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=900"
-                        alt="Classical sculpture representing ancient philosophy"
-                        loading="lazy">
-                </div>
-
-                <div class="inspiration-content">
-
-                    <span>Ancient Philosophy</span>
-
-                    <h3>Socrates</h3>
-
-                    <p>
-                        The ancient Greek philosopher is remembered
-                        for his method of questioning, which encouraged
-                        people to examine their beliefs, challenge
-                        assumptions, and seek clearer understanding
-                        through dialogue and critical reasoning.
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <!-- ALBERT EINSTEIN -->
-
-            <article class="inspiration-card">
-
-                <div class="inspiration-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1709403906926-e34bdadb2f59?auto=format&fit=crop&fm=jpg&q=85&w=1200"
-                        alt="Hubble image of gravitational lensing in galaxy cluster MACS 1206"
-                        loading="lazy">
-                </div>
-
-                <div class="inspiration-content">
-
-                    <span>Modern Physics</span>
-
-                    <h3>Albert Einstein</h3>
-
-                    <p>
-                        His theories of special and general relativity
-                        transformed modern physics, changing how
-                        scientists understand space, time, gravity,
-                        and the structure of the universe.
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- CLOSING QUOTE -->
-
-    <section>
-
-        <div class="thinker-quote">
-
-            <blockquote>
-                "The important thing is not to stop questioning.
-                Curiosity has its own reason for existing."
-            </blockquote>
-
-            <p>Albert Einstein</p>
-
-        </div>
-
-    </section>
 
 
     <!-- CLOSING -->
