@@ -15,20 +15,29 @@
         /* FREEDOM PAGE */
 
         .freedom-hero {
+            position: relative;
             min-height: 640px;
             padding: 110px 8%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
+            overflow: hidden;
             background:
                 linear-gradient(
                     180deg,
-                    rgba(8,11,26,.25),
-                    rgba(8,11,26,.95)
+                    rgba(8,11,26,.30),
+                    rgba(8,11,26,.65) 45%,
+                    rgba(8,11,26,.98)
                 ),
                 url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600")
                 center/cover no-repeat;
+        }
+
+        .freedom-hero > div {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
         }
 
         .freedom-hero h1 {
@@ -37,14 +46,16 @@
             font-weight: 500;
             letter-spacing: 6px;
             color: #f4f1ff;
+            margin: 12px 0;
         }
 
         .freedom-hero p {
             max-width: 700px;
-            margin: 20px auto 30px;
+            margin: 20px auto 32px;
             color: #d1cde2;
             font-size: 15px;
             line-height: 2;
+            font-weight: 300;
         }
 
         .freedom-breadcrumb {
@@ -90,32 +101,46 @@
 
         .freedom-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
         }
 
         .freedom-card {
             overflow: hidden;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
             background: linear-gradient(145deg, #151b32, #0d1224);
-            transition: transform .35s ease, border-color .35s ease;
+            box-shadow: 0 12px 35px rgba(0,0,0,.18);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
         }
 
         .freedom-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(185,169,255,.45);
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.32);
+        }
+
+        .freedom-image {
+            height: 270px;
+            overflow: hidden;
+            background: #10162a;
         }
 
         .freedom-card img {
             width: 100%;
-            height: 270px;
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform .65s ease;
+        }
+
+        .freedom-card:hover img {
+            transform: scale(1.045);
         }
 
         .freedom-content {
-            padding: 28px;
+            padding: 30px;
         }
 
         .freedom-content span {
@@ -126,32 +151,50 @@
         }
 
         .freedom-content h3 {
-            margin: 8px 0 12px;
+            margin: 9px 0 13px;
             font-family: 'Cormorant Garamond', serif;
             font-size: 30px;
             font-weight: 500;
             color: var(--lavender);
         }
 
+        .freedom-content p {
+            margin: 0;
+        }
+
+        /* HISTORICAL FACT PANEL */
+
         .freedom-panel {
-            margin: 0 8%;
-            padding: 60px 35px;
+            position: relative;
+            margin: 10px 8%;
+            padding: 70px 35px;
             text-align: center;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
             background:
                 radial-gradient(
-                    ellipse at center,
-                    rgba(105,83,180,.22),
-                    #0c1025
+                    ellipse at 50% 35%,
+                    rgba(105,83,180,.25),
+                    rgba(18,20,48,.82) 55%,
+                    #0c1025 100%
                 );
+            box-shadow: 0 15px 40px rgba(0,0,0,.22);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+        .freedom-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px rgba(0,0,0,.3);
         }
 
         .freedom-panel h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 40px;
+            font-size: clamp(32px, 5vw, 44px);
             font-weight: 500;
-            margin-bottom: 15px;
+            margin: 12px 0 16px;
+            color: var(--text);
         }
 
         .freedom-panel p {
@@ -160,53 +203,132 @@
             color: var(--muted);
             font-size: 14px;
             line-height: 2;
+            font-weight: 300;
+        }
+
+        /* PHILOSOPHICAL REFLECTION */
+
+        .freedom-reflection {
+            padding-top: 100px;
+            padding-bottom: 100px;
         }
 
         .freedom-quote {
-            max-width: 850px;
+            max-width: 900px;
             margin: auto;
-            padding: 45px 30px;
+            padding: 60px 35px;
             text-align: center;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            border: none;
+            border-radius: var(--radius);
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(105,83,180,.20),
+                    rgba(12,16,37,.92) 75%
+                );
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+        .freedom-quote:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px rgba(0,0,0,.3);
         }
 
         .freedom-quote blockquote {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(25px, 4vw, 38px);
+            font-size: clamp(25px, 4vw, 40px);
             line-height: 1.5;
             color: var(--lavender);
             font-style: italic;
         }
 
         .freedom-quote p {
-            margin-top: 20px;
+            margin-top: 24px;
             color: var(--muted);
             font-size: 11px;
             letter-spacing: 3px;
             text-transform: uppercase;
         }
 
+        /* CLOSING SECTION */
+
+        .freedom-closing {
+            padding-top: 45px;
+            padding-bottom: 110px;
+        }
+
+        .freedom-closing .section-heading {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* ACCESSIBILITY */
+
         @media (max-width: 800px) {
             .freedom-hero {
                 min-height: 520px;
+                padding: 90px 7%;
+            }
+
+            .freedom-hero h1 {
+                letter-spacing: 3px;
             }
 
             .freedom-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .freedom-image {
+                height: 250px;
+            }
+
+            .freedom-content {
+                padding: 25px;
             }
 
             .freedom-panel {
                 margin: 0 5%;
-                padding: 45px 22px;
+                padding: 50px 22px;
             }
 
             .freedom-breadcrumb {
                 padding: 15px 7%;
             }
 
+            .freedom-reflection {
+                padding-top: 75px;
+                padding-bottom: 75px;
+            }
+
             .freedom-quote {
-                padding: 35px 20px;
+                padding: 45px 22px;
+            }
+
+            .freedom-closing {
+                padding-bottom: 80px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .freedom-card,
+            .freedom-card img,
+            .freedom-panel,
+            .freedom-quote {
+                transition: none;
+            }
+
+            .freedom-card:hover,
+            .freedom-panel:hover,
+            .freedom-quote:hover {
+                transform: none;
+            }
+
+            .freedom-card:hover img {
+                transform: none;
             }
         }
     </style>
@@ -216,8 +338,6 @@
 
 <header>
     <a href="/" class="logo">ASTRAL LIFESTYLE</a>
-
-    
 </header>
 
 <div class="freedom-breadcrumb">
@@ -241,9 +361,9 @@
 
             <p>
                 Freedom is more than the absence of limitations.
-                It is the ability to think independently, make
-                meaningful choices, explore new possibilities,
-                and determine the direction of your own life.
+                It involves the ability to think independently,
+                make informed choices, explore different possibilities,
+                and take responsibility for the direction of one's life.
             </p>
 
             <a href="#discover" class="btn">
@@ -267,12 +387,13 @@
 
             <p>
                 Throughout history, freedom has been one of humanity's
-                most important and debated ideas. It has influenced
-                civilizations, shaped political systems, inspired
-                philosophical movements, and changed the course of
-                human history. But freedom also begins at an individual
-                level: in the ability to question, learn, choose,
-                and take responsibility.
+                most influential and debated ideas. It has shaped
+                civilizations, inspired philosophical movements,
+                and influenced the development of political and social
+                systems. Yet freedom is not only a matter of laws or
+                institutions. It also concerns the individual: the
+                ability to question, learn, make decisions, and take
+                responsibility for their consequences.
             </p>
 
         </div>
@@ -291,9 +412,9 @@
             <h2>Beyond the Boundaries</h2>
 
             <p>
-                Freedom takes many forms. Discover the ideas,
+                Freedom takes many forms. Explore the ideas,
                 historical developments, and human capabilities
-                that shape our understanding of it.
+                that shape how individuals and societies understand it.
             </p>
 
         </div>
@@ -305,9 +426,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900"
-                    alt="Books and a study environment">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900"
+                        alt="Books and a study environment"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -317,11 +441,12 @@
 
                     <p>
                         Intellectual freedom allows people to examine
-                        ideas, question assumptions, seek evidence,
-                        and develop their own conclusions. Critical
-                        thinking helps distinguish reliable information
-                        from unsupported claims and encourages
-                        independent judgment.
+                        ideas, question assumptions, consider different
+                        arguments, and form their own conclusions.
+                        Critical thinking and access to reliable
+                        information help individuals make informed
+                        judgments rather than simply accepting
+                        what they are told.
                     </p>
 
                 </div>
@@ -333,9 +458,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
-                    alt="A person standing in an open natural landscape">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+                        alt="A person standing in an open natural landscape"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -344,9 +472,10 @@
                     <h3>The Power of Personal Choice</h3>
 
                     <p>
-                        Personal autonomy concerns the ability to
-                        make decisions about one's own life.
-                        It involves individual values, informed choices,
+                        Personal autonomy is the ability to make
+                        decisions about one's own life and act
+                        according to individual values and priorities.
+                        It involves informed choices, personal
                         responsibility, and respect for the rights
                         and freedoms of others.
                     </p>
@@ -360,9 +489,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=900"
-                    alt="Historic architecture and civilization">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=900"
+                        alt="Historic architecture and civilization"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -372,11 +504,12 @@
 
                     <p>
                         The history of civilizations is also a history
-                        of changing ideas about authority, rights,
-                        justice, and individual liberty. Different
-                        societies developed different systems,
-                        traditions, and institutions that continue
-                        to influence the modern world.
+                        of changing ideas about authority, justice,
+                        rights, and individual liberty. Different
+                        societies have developed different institutions
+                        and traditions, while historical movements have
+                        influenced how modern communities understand
+                        freedom and human rights.
                     </p>
 
                 </div>
@@ -388,9 +521,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
-                    alt="People collaborating and developing ideas">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+                        alt="People collaborating and developing ideas"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -399,12 +535,12 @@
                     <h3>Becoming More Than You Were</h3>
 
                     <p>
-                        Human potential develops through learning,
+                        Human potential develops through education,
                         experience, creativity, and perseverance.
-                        Education and continuous personal development
-                        expand the abilities people can use to
-                        understand challenges and create new
-                        opportunities.
+                        Learning and personal development expand
+                        our abilities, introduce new opportunities,
+                        and help us respond more effectively to
+                        the challenges we encounter.
                     </p>
 
                 </div>
@@ -416,9 +552,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900"
-                    alt="A vast mountain landscape under the stars">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900"
+                        alt="A vast mountain landscape under the stars"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -427,11 +566,13 @@
                     <h3>See Beyond Your Own World</h3>
 
                     <p>
-                        Every person experiences the world through
-                        a different combination of culture, knowledge,
-                        and personal experience. Understanding
-                        different perspectives encourages empathy,
-                        open-mindedness, and more informed discussions.
+                        People understand the world through different
+                        combinations of culture, knowledge, and personal
+                        experience. Exploring these perspectives
+                        encourages open-mindedness, strengthens
+                        understanding, and helps us recognize that
+                        our own viewpoint is not the only way
+                        to interpret the world.
                     </p>
 
                 </div>
@@ -443,9 +584,12 @@
 
             <article class="freedom-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
-                    alt="A forest path surrounded by trees">
+                <div class="freedom-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+                        alt="A forest path surrounded by trees"
+                        loading="lazy">
+                </div>
 
                 <div class="freedom-content">
 
@@ -455,10 +599,12 @@
 
                     <p>
                         Freedom and responsibility are closely connected.
-                        The ability to make choices also means considering
-                        their consequences. Respecting the rights of
-                        others is essential to building societies
-                        where individual freedom can be protected.
+                        The ability to make choices also means
+                        considering their consequences and recognizing
+                        how our actions affect others. Respect for
+                        individual rights is essential to societies
+                        where people can exercise their freedoms
+                        without denying those of others.
                     </p>
 
                 </div>
@@ -470,7 +616,7 @@
     </section>
 
 
-    <!-- FACT PANEL -->
+    <!-- HISTORICAL FACT PANEL -->
 
     <div class="freedom-panel">
 
@@ -479,11 +625,13 @@
         <h2>Ideas Can Change the World</h2>
 
         <p>
-            The Universal Declaration of Human Rights was adopted
-            by the United Nations General Assembly in 1948.
-            It established a common international statement of
-            fundamental human rights, including freedom of thought,
-            conscience, expression, and participation in society.
+            Adopted by the United Nations General Assembly in 1948,
+            the Universal Declaration of Human Rights established
+            a common international standard for fundamental human
+            rights. Its articles recognize freedoms including
+            thought, conscience, religion, and expression, helping
+            establish principles that continue to influence
+            international human rights discussions and laws.
         </p>
 
     </div>
@@ -491,7 +639,7 @@
 
     <!-- PHILOSOPHICAL REFLECTION -->
 
-    <section>
+    <section class="freedom-reflection">
 
         <div class="section-heading">
 
@@ -500,9 +648,9 @@
             <h2>Freedom Begins With Understanding</h2>
 
             <p>
-                Is freedom simply the ability to do what we want,
-                or does it also require the knowledge and judgment
-                to decide what is worth doing?
+                Does freedom simply mean having the ability to make
+                choices, or does it also require the knowledge and
+                judgment to understand their consequences?
             </p>
 
         </div>
@@ -510,10 +658,11 @@
         <div class="freedom-quote">
 
             <blockquote>
-                "He who has overcome his fears will truly be free."
+                "Freedom becomes meaningful when choice
+                is guided by understanding."
             </blockquote>
 
-            <p>Aristotle — Attributed Saying</p>
+            <p>Original Reflection</p>
 
         </div>
 
@@ -522,7 +671,7 @@
 
     <!-- CLOSING -->
 
-    <section>
+    <section class="freedom-closing">
 
         <div class="section-heading">
 
