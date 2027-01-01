@@ -29,8 +29,8 @@
                     rgba(8,11,26,.65) 55%,
                     #080b1a
                 ),
-                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600")
-                center/cover no-repeat;
+                url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&fm=jpg&q=85&w=2000")
+                center 52%/cover no-repeat;
         }
 
         .adventure-hero > div {
@@ -140,6 +140,24 @@
             transition: transform .5s ease;
         }
 
+        /* INDIVIDUAL IMAGE FIT */
+
+        .mountains-image {
+            object-position: center 45%;
+        }
+
+        .ocean-image {
+            object-position: center 50%;
+        }
+
+        .wild-image {
+            object-position: center 52%;
+        }
+
+        .earth-image {
+            object-position: center 50%;
+        }
+
         .story-card:hover img {
             transform: scale(1.025);
         }
@@ -213,6 +231,7 @@
             .adventure-hero {
                 min-height: 540px;
                 padding: 100px 7%;
+                background-position: center 55%;
             }
 
             .adventure-hero h1 {
@@ -232,6 +251,22 @@
 
             .story-card img {
                 height: 250px;
+            }
+
+            .mountains-image {
+                object-position: center 45%;
+            }
+
+            .ocean-image {
+                object-position: center 50%;
+            }
+
+            .wild-image {
+                object-position: center 52%;
+            }
+
+            .earth-image {
+                object-position: center 50%;
             }
 
             .story-content {
@@ -328,8 +363,9 @@
 
             <article class="story-card">
                 <img
+                    class="mountains-image"
                     src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
-                    alt="Snow-covered mountain peaks"
+                    alt="Snow-capped mountains and forested valley"
                     loading="lazy">
 
                 <div class="story-content">
@@ -348,6 +384,7 @@
 
             <article class="story-card">
                 <img
+                    class="ocean-image"
                     src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900"
                     alt="Ocean waves"
                     loading="lazy">
@@ -368,8 +405,9 @@
 
             <article class="story-card">
                 <img
-                    src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
-                    alt="Mountain lake surrounded by forests"
+                    class="wild-image"
+                    src="https://images.pexels.com/photos/35327201/pexels-photo-35327201/free-photo-of-lone-tree-in-african-savanna-landscape.jpeg?auto=compress&dpr=1&h=750&w=1260"
+                    alt="A solitary tree in the African savanna"
                     loading="lazy">
 
                 <div class="story-content">
@@ -388,6 +426,7 @@
 
             <article class="story-card">
                 <img
+                    class="earth-image"
                     src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900"
                     alt="Earth viewed from space"
                     loading="lazy">
