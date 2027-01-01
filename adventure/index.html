@@ -12,33 +12,52 @@
     <script src="../script.js" defer></script>
 
     <style>
+        /* HERO */
+
         .adventure-hero {
-            min-height: 620px;
-            padding: 100px 8%;
+            min-height: 650px;
+            padding: 120px 8%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
+            position: relative;
             background:
-                linear-gradient(180deg, rgba(8,11,26,.3), rgba(8,11,26,.95)),
+                linear-gradient(
+                    180deg,
+                    rgba(8,11,26,.25),
+                    rgba(8,11,26,.65) 55%,
+                    #080b1a
+                ),
                 url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600")
                 center/cover no-repeat;
         }
 
+        .adventure-hero > div {
+            max-width: 850px;
+            position: relative;
+            z-index: 1;
+        }
+
         .adventure-hero h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(55px, 9vw, 100px);
+            font-size: clamp(55px, 9vw, 105px);
             font-weight: 500;
-            letter-spacing: 5px;
+            letter-spacing: 7px;
+            margin: 12px 0;
+            color: var(--text);
         }
 
         .adventure-hero p {
             max-width: 680px;
-            margin: 20px auto 30px;
+            margin: 20px auto 35px;
             color: #d1cde2;
             font-size: 15px;
             line-height: 2;
+            font-weight: 300;
         }
+
+        /* BREADCRUMB */
 
         .breadcrumb {
             padding: 17px 8%;
@@ -51,7 +70,7 @@
 
         .breadcrumb a {
             color: var(--lavender);
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .breadcrumb a:hover {
@@ -64,8 +83,10 @@
         }
 
         .breadcrumb .current {
-            color: #f4f1ff;
+            color: var(--text);
         }
+
+        /* INTRODUCTION */
 
         .adventure-intro {
             max-width: 850px;
@@ -81,28 +102,50 @@
             font-weight: 300;
         }
 
+        /* DISCOVERY CARDS */
+
         .story-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1150px;
+            margin: 55px auto 0;
         }
 
         .story-card {
             overflow: hidden;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
-            background: linear-gradient(145deg, #151b32, #0d1224);
+            background: linear-gradient(
+                145deg,
+                #151b32,
+                #0d1224
+            );
+            box-shadow: 0 12px 35px rgba(0,0,0,.18);
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.3);
         }
 
         .story-card img {
             width: 100%;
-            height: 270px;
+            height: 280px;
             object-fit: cover;
             display: block;
+            transition: transform .5s ease;
+        }
+
+        .story-card:hover img {
+            transform: scale(1.025);
         }
 
         .story-content {
-            padding: 28px;
+            padding: 30px;
         }
 
         .story-content span {
@@ -113,27 +156,45 @@
         }
 
         .story-content h3 {
-            margin: 8px 0 12px;
+            margin: 10px 0 14px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 30px;
+            font-size: 31px;
+            line-height: 1.2;
             font-weight: 500;
             color: var(--lavender);
         }
 
+        /* FACT PANEL */
+
         .fact-panel {
-            margin: 0 8%;
-            padding: 55px 35px;
+            margin: 30px 8%;
+            padding: 65px 35px;
             text-align: center;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
-            background: radial-gradient(ellipse at center, rgba(105,83,180,.2), #0c1025);
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(105,83,180,.23),
+                    rgba(12,16,37,.95) 75%
+                );
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease;
+        }
+
+        .fact-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 45px rgba(0,0,0,.3);
         }
 
         .fact-panel h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 38px;
+            font-size: clamp(30px, 4vw, 42px);
             font-weight: 500;
-            margin-bottom: 15px;
+            margin: 12px 0 18px;
+            color: var(--text);
         }
 
         .fact-panel p {
@@ -142,24 +203,60 @@
             color: var(--muted);
             font-size: 14px;
             line-height: 2;
+            font-weight: 300;
         }
 
+        /* RESPONSIVE */
+
         @media (max-width: 800px) {
+
             .adventure-hero {
-                min-height: 520px;
+                min-height: 540px;
+                padding: 100px 7%;
+            }
+
+            .adventure-hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .adventure-hero p {
+                font-size: 14px;
+                line-height: 1.9;
             }
 
             .story-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+                margin-top: 40px;
+            }
+
+            .story-card img {
+                height: 250px;
+            }
+
+            .story-content {
+                padding: 25px;
+            }
+
+            .story-content h3 {
+                font-size: 29px;
             }
 
             .fact-panel {
-                margin: 0 5%;
-                padding: 45px 22px;
+                margin: 15px 5%;
+                padding: 50px 22px;
             }
 
             .breadcrumb {
                 padding: 15px 7%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .story-card,
+            .story-card img,
+            .fact-panel {
+                transition: none;
             }
         }
     </style>
@@ -169,7 +266,6 @@
 
 <header>
     <a href="/" class="logo">ASTRAL LIFESTYLE</a>
-
 </header>
 
 <div class="breadcrumb">
@@ -188,8 +284,10 @@
             <h1>ADVENTURE</h1>
             <p>
                 Beyond familiar horizons lies a world of extraordinary
-                landscapes, hidden wonders, and discoveries waiting
-                to be made. Explore the remarkable planet we call home.
+                landscapes, natural wonders, and discoveries waiting to
+                be explored. From the depths of the oceans to the highest
+                mountains, our planet offers countless opportunities to
+                experience and understand the world around us.
             </p>
             <a href="#discover" class="btn">Begin Exploring</a>
         </div>
@@ -203,11 +301,13 @@
             </div>
 
             <p>
-                Our planet is a constantly changing world shaped by
-                powerful natural forces. Mountains rise, rivers carve
-                through rock, oceans influence global climate, and
-                ecosystems sustain an extraordinary variety of life.
-                Adventure begins with understanding the world around us.
+                Our planet is constantly changing, shaped by powerful
+                natural forces over millions of years. Mountains rise
+                through geological activity, rivers carve their way
+                through rock, and oceans influence the climate while
+                supporting an incredible diversity of life. Understanding
+                these natural processes gives us a deeper appreciation
+                of the world we live in.
             </p>
         </div>
     </section>
@@ -217,8 +317,10 @@
             <span>Explore Our Planet</span>
             <h2>Beyond the Familiar</h2>
             <p>
-                Every landscape tells a story. Discover some of the
-                natural systems and environments that make Earth unique.
+                Every environment has its own characteristics, processes,
+                and forms of life. Explore some of the remarkable
+                landscapes and natural systems that make Earth such
+                an extraordinary planet.
             </p>
         </div>
 
@@ -227,17 +329,19 @@
             <article class="story-card">
                 <img
                     src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
-                    alt="Snow-covered mountain peaks">
+                    alt="Snow-covered mountain peaks"
+                    loading="lazy">
 
                 <div class="story-content">
                     <span>01 / The Mountains</span>
                     <h3>Where the Earth Reaches the Sky</h3>
                     <p>
-                        Mountains are shaped by enormous geological
-                        forces, including the movement of tectonic plates,
-                        volcanic activity, and erosion. Their environments
-                        create habitats for species adapted to thin air,
-                        cold temperatures, and changing conditions.
+                        Mountains are shaped by powerful geological
+                        processes, including the movement of tectonic
+                        plates, volcanic activity, and erosion. Their
+                        changing elevations and climates create diverse
+                        environments where plants and animals have
+                        adapted to challenging conditions.
                     </p>
                 </div>
             </article>
@@ -245,17 +349,19 @@
             <article class="story-card">
                 <img
                     src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900"
-                    alt="Ocean waves">
+                    alt="Ocean waves"
+                    loading="lazy">
 
                 <div class="story-content">
                     <span>02 / The Oceans</span>
                     <h3>The Blue Heart of Our Planet</h3>
                     <p>
-                        Oceans cover approximately 71% of Earth's surface.
-                        They regulate climate, transport heat around
-                        the globe, support immense biodiversity, and
-                        remain home to ecosystems that scientists are
-                        still working to understand.
+                        Covering approximately 71% of Earth's surface,
+                        oceans play a vital role in regulating the
+                        planet's climate and distributing heat around
+                        the world. They support an enormous variety
+                        of marine life and contain ecosystems that
+                        scientists are still working to understand.
                     </p>
                 </div>
             </article>
@@ -263,16 +369,19 @@
             <article class="story-card">
                 <img
                     src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
-                    alt="Mountain lake surrounded by forests">
+                    alt="Mountain lake surrounded by forests"
+                    loading="lazy">
 
                 <div class="story-content">
                     <span>03 / Wild Landscapes</span>
-                    <h3>The Beauty of the Untouched</h3>
+                    <h3>Landscapes of Life</h3>
                     <p>
-                        Forests, deserts, wetlands, and grasslands
-                        each support distinctive ecosystems. Their
-                        biodiversity depends on complex relationships
-                        between climate, water, soil, plants, and animals.
+                        From dense forests and open grasslands to vast
+                        deserts and wetlands, Earth's landscapes support
+                        a remarkable range of ecosystems. Each environment
+                        has its own balance of climate, water, soil,
+                        plants, and animals, contributing to the planet's
+                        biodiversity.
                     </p>
                 </div>
             </article>
@@ -280,16 +389,19 @@
             <article class="story-card">
                 <img
                     src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900"
-                    alt="Earth viewed from space">
+                    alt="Earth viewed from space"
+                    loading="lazy">
 
                 <div class="story-content">
                     <span>04 / Beyond Earth</span>
                     <h3>Adventure Beyond Our World</h3>
                     <p>
-                        Space exploration has transformed our understanding
-                        of Earth and the universe. Satellites help us study
-                        our changing planet, while robotic missions explore
-                        distant worlds and search for clues about their history.
+                        Exploration does not end at the boundaries of
+                        our planet. Satellites help us understand Earth
+                        from space, while robotic missions investigate
+                        distant planets, moons, and other celestial
+                        objects. Every discovery offers new clues about
+                        the universe and our place within it.
                     </p>
                 </div>
             </article>
@@ -302,9 +414,11 @@
         <h2>One World. Countless Discoveries.</h2>
         <p>
             Earth is the only planet currently known to support life.
-            Its liquid-water oceans, protective atmosphere, magnetic field,
-            and complex ecosystems make it an extraordinary place to study.
-            Understanding it is one of humanity's greatest ongoing journeys.
+            Its liquid-water environments, atmosphere, and complex
+            natural systems create conditions that allow an extraordinary
+            diversity of organisms to exist. Despite centuries of
+            exploration and scientific progress, there is still much
+            to discover about our planet.
         </p>
     </div>
 
@@ -313,8 +427,10 @@
             <span>Keep Discovering</span>
             <h2>The Journey Never Ends</h2>
             <p>
-                The more we learn about the world, the more there is
-                to discover. Curiosity is the beginning of every adventure.
+                The more we learn about the world, the more questions
+                emerge. Every new discovery opens the door to another,
+                reminding us that there is always more to explore,
+                understand, and experience.
             </p>
         </div>
     </section>
