@@ -15,20 +15,29 @@
         /* INSPIRATION PAGE */
 
         .inspiration-hero {
+            position: relative;
             min-height: 640px;
             padding: 110px 8%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
+            overflow: hidden;
             background:
                 linear-gradient(
                     180deg,
-                    rgba(8,11,26,.35),
-                    rgba(8,11,26,.95)
+                    rgba(8,11,26,.30),
+                    rgba(8,11,26,.65) 45%,
+                    rgba(8,11,26,.98)
                 ),
                 url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1600")
                 center/cover no-repeat;
+        }
+
+        .inspiration-hero > div {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
         }
 
         .inspiration-hero h1 {
@@ -37,14 +46,16 @@
             font-weight: 500;
             letter-spacing: 5px;
             color: #f4f1ff;
+            margin: 12px 0;
         }
 
         .inspiration-hero p {
             max-width: 700px;
-            margin: 20px auto 30px;
+            margin: 20px auto 32px;
             color: #d1cde2;
             font-size: 15px;
             line-height: 2;
+            font-weight: 300;
         }
 
         .inspiration-breadcrumb {
@@ -90,32 +101,46 @@
 
         .inspiration-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
         }
 
         .inspiration-card {
             overflow: hidden;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
             background: linear-gradient(145deg, #151b32, #0d1224);
-            transition: transform .35s ease, border-color .35s ease;
+            box-shadow: 0 12px 35px rgba(0,0,0,.18);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
         }
 
         .inspiration-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(185,169,255,.45);
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.32);
+        }
+
+        .inspiration-image {
+            height: 270px;
+            overflow: hidden;
+            background: #10162a;
         }
 
         .inspiration-card img {
             width: 100%;
-            height: 270px;
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform .65s ease;
+        }
+
+        .inspiration-card:hover img {
+            transform: scale(1.045);
         }
 
         .inspiration-content {
-            padding: 28px;
+            padding: 30px;
         }
 
         .inspiration-content span {
@@ -126,32 +151,50 @@
         }
 
         .inspiration-content h3 {
-            margin: 8px 0 12px;
+            margin: 9px 0 13px;
             font-family: 'Cormorant Garamond', serif;
             font-size: 30px;
             font-weight: 500;
             color: var(--lavender);
         }
 
+        .inspiration-content p {
+            margin: 0;
+        }
+
+        /* SCIENTIFIC FACT PANEL */
+
         .inspiration-panel {
-            margin: 0 8%;
-            padding: 60px 35px;
+            position: relative;
+            margin: 10px 8%;
+            padding: 70px 35px;
             text-align: center;
-            border: 1px solid var(--border);
+            border: none;
             border-radius: var(--radius);
             background:
                 radial-gradient(
-                    ellipse at center,
-                    rgba(105,83,180,.22),
-                    #0c1025
+                    ellipse at 50% 35%,
+                    rgba(105,83,180,.25),
+                    rgba(18,20,48,.82) 55%,
+                    #0c1025 100%
                 );
+            box-shadow: 0 15px 40px rgba(0,0,0,.22);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+        .inspiration-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px rgba(0,0,0,.3);
         }
 
         .inspiration-panel h2 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 40px;
+            font-size: clamp(32px, 5vw, 44px);
             font-weight: 500;
-            margin-bottom: 15px;
+            margin: 12px 0 16px;
+            color: var(--text);
         }
 
         .inspiration-panel p {
@@ -160,58 +203,138 @@
             color: var(--muted);
             font-size: 14px;
             line-height: 2;
+            font-weight: 300;
         }
 
+        /* GREAT THINKERS */
+
         .thinker-section {
-            padding-top: 90px;
-            padding-bottom: 90px;
+            padding-top: 100px;
+            padding-bottom: 100px;
         }
 
         .thinker-quote {
-            max-width: 850px;
+            max-width: 900px;
             margin: auto;
+            padding: 60px 35px;
             text-align: center;
-            padding: 45px 30px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            border: none;
+            border-radius: var(--radius);
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    rgba(105,83,180,.20),
+                    rgba(12,16,37,.92) 75%
+                );
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+            transition:
+                transform .4s ease,
+                box-shadow .4s ease;
+        }
+
+        .thinker-quote:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px rgba(0,0,0,.3);
         }
 
         .thinker-quote blockquote {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(25px, 4vw, 38px);
+            font-size: clamp(25px, 4vw, 40px);
             line-height: 1.5;
             color: var(--lavender);
             font-style: italic;
         }
 
         .thinker-quote p {
-            margin-top: 20px;
+            margin-top: 24px;
             color: var(--muted);
             font-size: 11px;
             letter-spacing: 3px;
             text-transform: uppercase;
         }
 
+        /* CLOSING SECTION */
+
+        .inspiration-closing {
+            padding-top: 45px;
+            padding-bottom: 110px;
+        }
+
+        .inspiration-closing .section-heading {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* ACCESSIBILITY */
+
+        .inspiration-card:focus-within,
+        .thinker-quote:focus-within {
+            outline: 1px solid var(--purple);
+            outline-offset: 4px;
+        }
+
         @media (max-width: 800px) {
             .inspiration-hero {
                 min-height: 520px;
+                padding: 90px 7%;
+            }
+
+            .inspiration-hero h1 {
+                letter-spacing: 3px;
             }
 
             .inspiration-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .inspiration-image {
+                height: 250px;
+            }
+
+            .inspiration-content {
+                padding: 25px;
             }
 
             .inspiration-panel {
                 margin: 0 5%;
-                padding: 45px 22px;
+                padding: 50px 22px;
             }
 
             .inspiration-breadcrumb {
                 padding: 15px 7%;
             }
 
+            .thinker-section {
+                padding-top: 75px;
+                padding-bottom: 75px;
+            }
+
             .thinker-quote {
-                padding: 35px 20px;
+                padding: 45px 22px;
+            }
+
+            .inspiration-closing {
+                padding-bottom: 80px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .inspiration-card,
+            .inspiration-card img,
+            .inspiration-panel,
+            .thinker-quote {
+                transition: none;
+            }
+
+            .inspiration-card:hover,
+            .inspiration-panel:hover,
+            .thinker-quote:hover {
+                transform: none;
+            }
+
+            .inspiration-card:hover img {
+                transform: none;
             }
         }
     </style>
@@ -221,8 +344,6 @@
 
 <header>
     <a href="/" class="logo">ASTRAL LIFESTYLE</a>
-
-    
 </header>
 
 <div class="inspiration-breadcrumb">
@@ -246,8 +367,9 @@
             <p>
                 Every great discovery begins with a question.
                 Every new perspective begins with curiosity.
-                Explore the ideas, people, and discoveries
-                that continue to shape the human experience.
+                Explore the ideas, people, and discoveries that
+                challenge what we know and shape how we understand
+                the world.
             </p>
 
             <a href="#discover" class="btn">
@@ -268,11 +390,13 @@
             </div>
 
             <p>
-                Human progress has always been driven by curiosity,
-                imagination, and the desire to understand the unknown.
-                From ancient philosophical questions to modern scientific
-                breakthroughs, our ideas influence how we see ourselves,
-                understand the universe, and imagine the future.
+                Human understanding has developed through generations
+                of questioning, observation, and discovery. Philosophical
+                debates have challenged how we think about existence
+                and knowledge, while scientific discoveries have
+                transformed our understanding of nature and the universe.
+                Together, these ideas continue to influence how we see
+                the world and what we believe is possible.
             </p>
 
         </div>
@@ -288,9 +412,10 @@
             <h2>Worlds Within Worlds</h2>
 
             <p>
-                Explore different fields of knowledge that challenge
-                assumptions, expand understanding, and inspire new ways
-                of thinking.
+                Knowledge takes many forms. From examining the nature
+                of reality to understanding human behavior and exploring
+                scientific discoveries, different fields offer new ways
+                to question assumptions and expand our perspective.
             </p>
         </div>
 
@@ -300,9 +425,12 @@
 
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
-                    alt="A large library filled with books">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+                        alt="A large library filled with books"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
@@ -311,11 +439,12 @@
                     <h3>The Art of Questioning</h3>
 
                     <p>
-                        Philosophy explores fundamental questions about
-                        existence, knowledge, morality, reason, and the
-                        nature of reality. Thinkers such as Socrates,
-                        Plato, and Aristotle helped establish traditions
-                        that continue to influence modern thought.
+                        Philosophy examines fundamental questions about
+                        existence, knowledge, morality, reason, and reality.
+                        From Socrates and Plato to Aristotle and modern
+                        philosophers, generations of thinkers have explored
+                        questions that continue to influence how we
+                        understand ourselves and the world.
                     </p>
 
                 </div>
@@ -327,9 +456,12 @@
 
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900"
-                    alt="A peaceful landscape representing reflection">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900"
+                        alt="A peaceful landscape representing reflection"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
@@ -339,9 +471,10 @@
 
                     <p>
                         Psychology is the scientific study of behavior
-                        and mental processes. It investigates memory,
-                        perception, emotion, learning, motivation, and
-                        the complex ways people interact with the world.
+                        and mental processes. It explores how people
+                        think, feel, learn, remember, and interact with
+                        their surroundings, offering insights into the
+                        complexity of human experience.
                     </p>
 
                 </div>
@@ -353,9 +486,12 @@
 
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"
-                    alt="Scientific laboratory equipment">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"
+                        alt="Scientific laboratory equipment"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
@@ -364,11 +500,12 @@
                     <h3>The Pursuit of Discovery</h3>
 
                     <p>
-                        Science builds knowledge through observation,
+                        Science develops knowledge through observation,
                         experimentation, and evidence. Discoveries in
                         physics, biology, chemistry, and astronomy have
                         transformed medicine, technology, and our
-                        understanding of the universe.
+                        understanding of the natural world and the
+                        universe beyond it.
                     </p>
 
                 </div>
@@ -380,9 +517,12 @@
 
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900"
-                    alt="An artist's colorful creative workspace">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900"
+                        alt="An artist's colorful creative workspace"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
@@ -392,10 +532,11 @@
 
                     <p>
                         Creativity allows people to develop original
-                        ideas, express experiences, and approach problems
-                        in new ways. Art, music, design, and innovation
-                        demonstrate how imagination can shape culture
-                        and influence the future.
+                        ideas, express perspectives, and approach
+                        challenges in different ways. Through art,
+                        music, design, and innovation, imagination
+                        influences culture, inspires new possibilities,
+                        and helps turn ideas into reality.
                     </p>
 
                 </div>
@@ -416,11 +557,12 @@
         <h2>The Universe Within You</h2>
 
         <p>
-            The human brain contains approximately 86 billion neurons.
-            These cells communicate through complex networks that
-            support perception, memory, movement, language, and thought.
-            Despite remarkable scientific progress, many aspects of
-            the brain and consciousness remain active areas of research.
+            The human brain contains an estimated 86 billion neurons.
+            These specialized cells communicate through complex
+            networks that support memory, perception, movement,
+            language, and thought. Despite significant scientific
+            progress, the brain remains one of the most complex
+            and fascinating subjects of ongoing research.
         </p>
 
     </div>
@@ -438,19 +580,26 @@
 
             <p>
                 Throughout history, individuals have challenged
-                established ideas and changed the way humanity
-                understands the world.
+                established beliefs, introduced new ways of thinking,
+                and influenced how humanity understands the world.
+                Their ideas continue to shape discussions in philosophy,
+                science, and beyond.
             </p>
 
         </div>
 
         <div class="inspiration-grid">
 
+            <!-- SOCRATES -->
+
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=900"
-                    alt="Classical sculpture">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=900"
+                        alt="Classical sculpture representing ancient philosophy"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
@@ -461,8 +610,9 @@
                     <p>
                         The ancient Greek philosopher is remembered
                         for his method of questioning, which encouraged
-                        people to examine their beliefs through
-                        dialogue and critical reasoning.
+                        people to examine their beliefs, challenge
+                        assumptions, and seek clearer understanding
+                        through dialogue and critical reasoning.
                     </p>
 
                 </div>
@@ -470,23 +620,28 @@
             </article>
 
 
+            <!-- ALBERT EINSTEIN -->
+
             <article class="inspiration-card">
 
-                <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900"
-                    alt="Portrait representing a modern thinker">
+                <div class="inspiration-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1709403906926-e34bdadb2f59?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+                        alt="Hubble image of gravitational lensing in galaxy cluster MACS 1206"
+                        loading="lazy">
+                </div>
 
                 <div class="inspiration-content">
 
-                    <span>Scientific Revolution</span>
+                    <span>Modern Physics</span>
 
                     <h3>Albert Einstein</h3>
 
                     <p>
                         His theories of special and general relativity
-                        transformed modern physics and fundamentally
-                        changed humanity's understanding of space,
-                        time, gravity, and the universe.
+                        transformed modern physics, changing how
+                        scientists understand space, time, gravity,
+                        and the structure of the universe.
                     </p>
 
                 </div>
@@ -518,7 +673,7 @@
 
     <!-- CLOSING -->
 
-    <section>
+    <section class="inspiration-closing">
 
         <div class="section-heading">
 
@@ -527,10 +682,10 @@
             <h2>Let Curiosity Lead the Way</h2>
 
             <p>
-                Knowledge expands our perspective.
-                Questions open new possibilities.
-                And every new idea is an opportunity
-                to see the world differently.
+                Every question can lead to a new perspective,
+                and every discovery can reveal something we never
+                considered before. The more we understand, the more
+                there is to explore.
             </p>
 
         </div>
